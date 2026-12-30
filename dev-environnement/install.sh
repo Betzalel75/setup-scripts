@@ -296,6 +296,15 @@ function install_font() {
             log_error "Échec du téléchargement de $font"
         fi
     done
+
+    log_info "Installation des polices libres pour LibreOffice..."
+    sudo apt install -y \
+        fonts-texgyre \
+        fonts-liberation \
+        fonts-crosextra-carlito \
+        fonts-crosextra-caladea
+    log_success "Polices libres pour LibreOffice installées"
+    
     if [[ "$font_installed" == true ]]; then
         fc-cache -fv
         log_success "Cache des polices mis à jour"
